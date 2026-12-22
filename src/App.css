@@ -1,0 +1,656 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #101010;
+  color: #f5f0e8;
+  font-family: Arial, sans-serif;
+}
+.navbar {
+  min-height: 90px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #071b14, #10291e);
+  border-bottom: 1px solid #c99b56;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.navbar h2 {
+  color: #e5bd76;
+  letter-spacing: 4px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #f5f0e8;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e5bd76;
+  transform: translateY(-2px);
+}
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.92) 0%,
+      rgba(8, 8, 8, 0.65) 50%,
+      rgba(8, 8, 8, 0.25) 100%
+    ),
+  url("https://i.pinimg.com/originals/27/f6/93/27f6936c84d3884eb997ab1f426ec34a.png")
+center center / cover no-repeat;
+  background-attachment: scroll;
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.15;
+  margin-bottom: 25px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.hero h1 span {
+  color: #e5b765;
+}
+
+.gold-button {
+  display: inline-block;
+  background: linear-gradient(135deg, #f2d18c, #b8873e);
+  color: #101010;
+  padding: 16px 32px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.gold-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(214,170,99,0.4);
+}
+.about,
+.menu,
+.tables {
+  padding: 85px 8%;
+  text-align: center;
+}
+
+.about h2,
+.menu h2,
+.tables h2 {
+  color: #d6aa63;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about p,
+.menu p,
+.tables p {
+  color: #ccc;
+  line-height: 1.8;
+}
+
+footer {
+  background: #080808;
+  border-top: 1px solid #c99b56;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer p {
+  color: #aaa;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 60px 7%;
+  }
+
+  .about,
+  .menu,
+  .tables {
+    padding: 60px 6%;
+  }
+}
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.food-card {
+  background: #1b1b1b;
+  border: 1px solid #554326;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 25px;
+  transition: 0.3s;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  border-color: #d6aa63;
+}
+
+.food-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.food-card h3 {
+  color: #d6aa63;
+  margin: 20px 10px 10px;
+}
+
+.food-card p {
+  padding: 0 10px;
+}
+
+.food-card h4 {
+  color: #d6aa63;
+  font-size: 22px;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .menu-container {
+    grid-template-columns: 1fr;
+  }
+}
+.table-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 35px 0;
+  color: #eee;
+}
+
+.floor-plan {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.table-card {
+  min-height: 125px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.table-card strong {
+  font-size: 23px;
+}
+
+.table-card.available {
+  background: #174b32;
+  border-color: #29945b;
+}
+
+.table-card.booked {
+  background: #572222;
+  border-color: #a83d3d;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.table-card.selected {
+  background: #8a672b;
+  border: 3px solid #f4cf83;
+  color: white;
+  transform: scale(1.04);
+}
+
+.table-card:hover:not(:disabled) {
+  transform: translateY(-5px);
+}
+
+.selected-info {
+  margin-top: 30px;
+  color: #d6aa63 !important;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .floor-plan {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.booking-form {
+  max-width: 750px;
+  margin: 65px auto 0;
+  padding: 35px;
+  background: #1b1b1b;
+  border: 1px solid #70552f;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.booking-form h2 {
+  text-align: center;
+  color: #d6aa63;
+  font-size: 30px;
+}
+
+.booking-form > p {
+  text-align: center;
+  margin: 12px 0 30px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #d6aa63;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  background: #101010;
+  border: 1px solid #59472e;
+  border-radius: 6px;
+  color: white;
+  font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 1px solid #d6aa63;
+}
+
+.submit-booking {
+  width: 100%;
+  padding: 15px;
+  background: #c99b56;
+  color: #101010;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-message {
+  color: #d6aa63 !important;
+  margin-top: 20px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form {
+    padding: 20px;
+  }
+}
+.about {
+  padding: 100px 8%;
+  text-align: center;
+  background: linear-gradient(135deg, #071b14, #10291e);
+  border-top: 1px solid #8c6a39;
+  border-bottom: 1px solid #8c6a39;
+}
+
+.about h2 {
+  color: #e5bd76;
+  font-size: clamp(30px, 4vw, 44px);
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  color: #e4ded3;
+  font-size: 17px;
+  line-height: 2;
+}
+.menu {
+  padding: 100px 8%;
+  text-align: center;
+  background: #0b1711;
+}
+
+.menu h2 {
+  color: #e5bd76;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.menu > p {
+  color: #d5d0c6;
+  margin-bottom: 35px;
+}
+
+.food-card {
+  background: #10291e;
+  border: 1px solid #98733d;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.food-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(214,170,99,0.2);
+  border-color: #e5bd76;
+}
+
+.food-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.food-card h3 {
+  color: #e5bd76;
+  font-size: 23px;
+}
+
+.food-card h4 {
+  color: #f2d18c;
+}
+.food-card img {
+  transition: transform 0.5s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.06);
+}
+
+.food-card {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+.food-card h3 {
+  margin-top: 22px;
+  letter-spacing: 0.5px;
+}
+
+.food-card p {
+  color: #d0c8b9;
+  line-height: 1.7;
+}
+.tables {
+  padding: 100px 8%;
+  background: linear-gradient(135deg, #071b14, #10291e);
+  border-top: 1px solid #98733d;
+}
+
+.tables h2 {
+  color: #e5bd76;
+  font-size: 40px;
+}
+
+.table-card {
+  border-radius: 15px;
+  min-height: 140px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.table-card.available {
+  background: #123d2b;
+  border: 1px solid #3b9b69;
+}
+
+.table-card.booked {
+  background: #492323;
+}
+
+.table-card.selected {
+  background: #92703b;
+  border: 2px solid #f5d58f;
+  box-shadow: 0 0 20px rgba(229,189,118,0.35);
+}
+
+.table-card strong {
+  color: #f5d58f;
+}
+
+.table-card span,
+.table-card small {
+  color: white;
+}
+.booking-form {
+  background: linear-gradient(145deg, #10291e, #071b14);
+  border: 1px solid #b58a4a;
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+  border-radius: 18px;
+}
+
+.booking-form h2 {
+  color: #e5bd76;
+}
+
+.booking-form > p {
+  color: #d8d0c2;
+}
+
+.form-group label {
+  color: #e5bd76;
+}
+
+.form-group input,
+.form-group textarea {
+  background: #07140e;
+  border: 1px solid #6f5937;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #e5bd76;
+  box-shadow: 0 0 0 3px rgba(229,189,118,.12);
+}
+
+.submit-booking {
+  background: linear-gradient(135deg, #f2d18c, #b8873e);
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.submit-booking:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(214,170,99,.25);
+}
+footer {
+  background: #06140d;
+  border-top: 1px solid #b58a4a;
+  padding: 40px 20px;
+  text-align: center;
+  color: #d8d0c2;
+}
+
+footer h2 {
+  color: #e5bd76;
+  letter-spacing: 2px;
+}
+
+footer p {
+  line-height: 1.8;
+  color: #c8c0b2;
+}
+
+footer a {
+  color: #e5bd76;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: white;
+}/* PREMIUM MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .navbar {
+    min-height: auto;
+    padding: 20px 15px;
+    gap: 16px;
+  }
+
+  .navbar h2 {
+    font-size: 23px;
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 65px 25px;
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    overflow-wrap: break-word;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .gold-button {
+    padding: 14px 23px;
+    font-size: 14px;
+  }
+
+  .menu-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .food-card img {
+    height: 230px;
+  }
+
+  .floor-plan {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .table-card {
+    min-height: 120px;
+  }
+
+  .booking-form {
+    width: 100%;
+    padding: 20px;
+  }
+
+}
+@media (max-width: 650px) {
+  .food-card {
+    max-width: 320px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 18px;
+  }
+
+  .food-card img {
+    height: 190px;
+  }
+
+  .food-card h3 {
+    font-size: 21px;
+    margin-top: 17px;
+  }
+
+  .food-card h4 {
+    font-size: 22px;
+  }
+}
