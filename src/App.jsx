@@ -155,7 +155,14 @@ if (window.location.pathname.startsWith("/admin")) {
 
   <h2>Complete Your Booking</h2>
   <p>Enter your details to reserve your table.</p>
-
+<div className="booking-policy">
+  <h3>Reservation Policy</h3>
+  <p>
+    Please arrive within 15 minutes of your booking time.
+    Your table will be held for 15 minutes.
+    If you are late, please contact our restaurant.
+  </p>
+</div>
   <form
   onSubmit={async (event) => {
   event.preventDefault();
